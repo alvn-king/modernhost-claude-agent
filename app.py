@@ -14,7 +14,10 @@ import os
 import anthropic
 from flask import Flask, Response, jsonify, render_template, request, stream_with_context
 
+from auth import init_auth
+
 app = Flask(__name__)
+init_auth(app)  # private-by-default auth gate (no-op when run locally; see auth.py)
 
 # Built lazily so the app still boots (and shows a friendly message) if it's
 # deployed before a key is connected.
